@@ -69,7 +69,7 @@ function setDrawer(show){
   for (const el of [$('.bar'),$('main'),$('#back-top')]) el.inert=show;
   if(show){
     $('#hide-nav').focus({preventScroll:true});
-    requestAnimationFrame(()=>revealNav($('.current',toc)));
+    requestAnimationFrame(()=>videos.reading()?revealNav($('.current',toc)):videos.revealVideo());
   }
 }
 function closeDrawer(){
@@ -86,7 +86,7 @@ $('#fold').onclick=()=>{
 $('#unfold').onclick=()=>{
   body.classList.remove('folded');
   $('#fold').focus({preventScroll:true});
-  revealNav($('.current',toc));
+  if(videos.reading())revealNav($('.current',toc));else videos.revealVideo();
 };
 function toggleGroup(group,on){
   group.classList.toggle('open',on);
@@ -222,6 +222,17 @@ scheduleRead();
 const finder=$('#finder'), term=$('#term'), listing=$('#results'), status=$('#result-status');
 let index, searchRows=[], selected=0;
 const norm=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
+const videos=setupCourseVideo({$, $$, byId, get, save, setDrawer, revealNav, norm});
+let scope='all';
+function setScope(value){
+  scope=value;
+  for(const b of $$('#search-scope button'))b.setAttribute('aria-pressed',String(b.dataset.scope===value));
+  drawResults();
+}
+$('#search-scope').onclick=e=>{
+  const b=e.target.closest('button');
+  if(b){setScope(b.dataset.scope);term.focus()}
+};
 function buildIndex(){
   const chunks=[];
   let current;
@@ -255,10 +266,14 @@ function drawResults(){
     status.textContent='常用入口';
     searchRows=$$('.subject').map(a=>({title:a.textContent.trim(),target:a.hash.slice(1)}));
     searchRows.push({title:'综合面试与自测',target:'review'});
+    if(scope==='video'){
+      searchRows=videos.results('');
+      status.textContent='全部 51 集视频';
+    }
   }else{
     index||=buildIndex();
     searchRows=[];
-    for(const s of index){
+    for(const s of scope==='video'?[]:index){
       const hit=norm(s.title).includes(q);
       const item=s.items.find(r=>r.raw.includes(q));
       if(!item&&!hit)continue;
@@ -269,12 +284,14 @@ function drawResults(){
       }
       searchRows.push({...s,hit,entry:hit?null:item?.el,text});
     }
+    if(scope!=='text')searchRows.push(...videos.results(q));
     searchRows.sort((a,b)=>Number(b.hit)-Number(a.hit));
-    status.textContent=searchRows.length?'找到 '+searchRows.length+' 个相关小节':'没有找到相关内容，换个关键词试试。';
+    status.textContent=searchRows.length?'找到 '+searchRows.length+' 条结果':'没有找到相关内容，换个关键词试试。';
   }
   for(const [i,r] of searchRows.entries()){
     const a=document.createElement('a');
-    a.href='#'+r.target;
+    a.href=r.video!==undefined?'#l'+(r.video+1):'#'+r.target;
+    if(r.video!==undefined)a.className='video-result';
     const title=document.createElement('b');
     appendMatch(title,r.title,q);
     a.append(title);
@@ -282,8 +299,14 @@ function drawResults(){
       const sub=document.createElement('small');
       appendMatch(sub,r.text,q); a.append(sub);
     }
-    a.onclick=()=>{
+    a.onclick=e=>{
       finder.close();
+      if(r.video!==undefined){
+        e.preventDefault();
+        videos.open(r.video,r.part);
+        return;
+      }
+      videos.useMenu(false);
       requestAnimationFrame(()=>{
         const hit=r.entry||byId(r.target);
         hit.scrollIntoView({block:'start'});
@@ -300,7 +323,7 @@ function drawResults(){
 function search(){
   openBox(finder);
   term.value='';
-  drawResults();
+  setScope(videos.reading()?'all':'video');
   term.focus();
 }
 $('#open-search').onclick=search;

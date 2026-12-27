@@ -1,5 +1,7 @@
 const fs=require('fs'),{marked}=require('marked'),assert=require('assert');
 const {defs,icon:I,logo}=require('./icons.cjs');
+const {loadCatalog}=require('./video-catalog.cjs');
+const {videoMenu,player,watchButton}=require('./video-template.cjs');
 const part=name=>fs.readFileSync(__dirname+'/'+name,'utf8').trim()
 const input=fs.readdirSync('.').find(x=>x.endsWith('.md'));
 const md=fs.readFileSync(input,'utf8').replace(/\r/g,'');
@@ -11,6 +13,7 @@ const route=source.get('route');
 let table=route.match(/<table>[\s\S]+?<\/table>/)[0];
 let stages=[...table.matchAll(/<a href="#(s\d+)">(\d+)　([^<]+)<\/a><\/td>\n<td align="right">(\d+)–(\d+)<\/td>/g)].map(([,id,num,label,min,max])=>({id,num,label,min:+min,max:+max}));
 assert.equal(stages.length,11);
+const videos=loadCatalog(process.cwd());
 const pad=n=>String(n).padStart(2,'0');
 let lessons=Array.from({length:51},(_,i)=>({id:'l'+(i+1),num:pad(i+1),title:source.get('l'+(i+1)).match(/<h3>\d+　(.+?)<\/h3>/)[1]}));
 const caption=opening.match(/<h1>(.+?)<\/h1>/)[1];
@@ -59,7 +62,8 @@ let course=stages.map(({id,num,min,max})=>{
   const body=asLesson(source.get(numId).replace(/<h3>.*?<\/h3>\n/,''));
   const next=+n===51?'review':+n===max?'s'+(+num+1):('l'+(+n+1));
   return `<article class="lesson" id="${numId}">
-<h3><span class="lesson-number">${n}</span>　${title}</h3>
+<div class="video-slot"></div>
+<div class="lesson-title"><h3><span class="lesson-number">${n}</span>　${title}</h3>${watchButton(videos[+n-1])}</div>
 ${body}
 <footer class="lesson-foot">
  <button type="button" class="learned" aria-pressed="false">${I('checked')}<span>标记已学</span></button>
@@ -94,6 +98,7 @@ try {
 <style>
 ${part('style.css')}
 ${part('reading.css')}
+${part('video.css')}
 </style>
 </head>
 <body>
@@ -103,7 +108,7 @@ ${defs}
  ${btn('drawer','menu','打开学习目录')}
  <a class="brand" href="#route" aria-label="返回学习路线">${logo}<span>Android 系统精读</span></a>
  <div class="tools">
-  <button type="button" class="search-btn" id="open-search" aria-label="搜索笔记">${I('search')}<span>搜索课程、知识点或源码</span><kbd>/</kbd></button>
+  <button type="button" class="search-btn" id="open-search" aria-label="搜索图文和视频">${I('search')}<span>搜索课程、视频或源码</span><kbd>/</kbd></button>
   <div class="divider"></div>
   <div class="font-settings">
    <button id="typesize" class="icon-btn" aria-label="调整正文字号" aria-expanded="false" aria-controls="choices" title="正文字号">${I('text')}</button>
@@ -116,7 +121,8 @@ ${defs}
 <div class="shade"></div>
 <aside id="sidebar" aria-label="学习目录">
  <div class="side-heading"><span>学习目录</span>${btn('fold','sidebar','收起侧栏')}${btn('hide-nav','close','关闭学习目录')}</div>
- <nav class="toc" aria-label="章节导航">
+ ${videoMenu(stages,videos)}
+ <nav id="reading-nav" class="toc" aria-label="章节导航">
   <a href="#route" data-nav="route" class="side-main current">${I('map')}学习路线</a>
   ${sidebar}
   <a href="#review" data-nav="review" class="side-main test">${I('grad')}综合面试与自测</a>
@@ -133,8 +139,8 @@ ${btn('unfold','sidebar','展开侧栏')}
   ${part('cover.svg')}
   <div class="hero-text">
    <h1>${caption}</h1>
-   <div class="facts"><span>${I('layers')}11 个阶段</span><span>${I('book')}51 课</span><span>${I('image')}70 张图解</span></div>
-   <div class="actions"><a href="#s1" id="begin">开始学习 ${I('next')}</a><button type="button" id="show-guide">${I('book')}阅读指南</button></div>
+   <div class="facts"><span>${I('layers')}11 个阶段</span><span>${I('video')}51 集视频</span><span>${I('image')}70 张图解</span></div>
+   <div class="actions"><a href="#s1" id="begin">开始学习 ${I('next')}</a><button type="button" id="watch-start">${I('play')}<span>观看视频</span></button></div>
   </div>
  </header>
  <dialog id="guide" aria-label="阅读指南">
@@ -144,9 +150,10 @@ ${btn('unfold','sidebar','展开侧栏')}
  </dialog>
  <h2 class="subhead">源码专题直达</h2>
  <div class="subjects">${subjects}</div>
- <h2 class="subhead" id="roadmap">学习路线</h2>
+ <div class="road-title"><h2 class="subhead" id="roadmap">学习路线</h2><button type="button" id="show-guide">${I('book')}阅读指南</button></div>
  <div class="road">${courseTable}</div>
 </section>
+${player}
 
 <!-- 每个阶段对应一个 section，每节课对应一个 article。 -->
 ${course}
@@ -156,8 +163,11 @@ ${review}
 </section>
 </main>
 ${btn('back-top','up','返回顶部')}
-<dialog id="finder" aria-label="搜索笔记">
- <div class="search-line">${I('search')}<input id="term" type="search" aria-label="输入搜索关键词" placeholder="搜索课程、知识点或源码" autocomplete="off" spellcheck="false">${close}</div>
+<dialog id="finder" aria-label="搜索图文和视频">
+ <div class="search-line">${I('search')}<input id="term" type="search" aria-label="输入搜索关键词" placeholder="搜索课程、知识点、源码或旁白" autocomplete="off" spellcheck="false">${close}</div>
+ <div id="search-scope" class="mode-switch" role="group" aria-label="搜索范围">
+  <button data-scope="all" aria-pressed="true">全部</button><button data-scope="text" aria-pressed="false">图文</button><button data-scope="video" aria-pressed="false">视频</button>
+ </div>
  <div id="result-status" role="status" aria-live="polite"></div>
  <div id="results"></div>
 </dialog>
@@ -167,13 +177,15 @@ ${btn('back-top','up','返回顶部')}
  </div>
  <div class="canvas" tabindex="0"><img id="full" alt="" draggable="false"></div>
 </dialog>
+<script type="application/json" id="video-data">${JSON.stringify(videos).replace(/</g,'\\u003c')}</script>
 <script>
+${part('video.js')}
 ${part('reader.js')}
 </script>
 </body>
 </html>
 `;
-fs.writeFileSync(__dirname+'/index.html',output);
+fs.writeFileSync(__dirname+'/index.html',output.replace('data-directory="./Video/"','data-directory="../Video/"').replaceAll('<img src="./','<img src="../'));
 const embedded=output.replace(/<img src="(\.\/[^"]+\.png)"/g,(_,p)=>`<img data-file="${p}" src="data:image/png;base64,${fs.readFileSync(p).toString('base64')}"`)
 fs.writeFileSync('index.html',embedded);
 console.log('HTML:',Buffer.byteLength(output),'embedded:',Buffer.byteLength(embedded),'diagrams:',images)

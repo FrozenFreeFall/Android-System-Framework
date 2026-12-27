@@ -1,4 +1,8 @@
 const symbols={
+ play:'<path d="M6 4.8c0-1 1-1.5 1.8-1l12 7.2a1.2 1.2 0 0 1 0 2l-12 7.2c-.8.5-1.8 0-1.8-1Z" fill="currentColor" stroke="none"/>',
+ video:'<rect x="2.25" y="4" width="19.5" height="16" rx="3.5"/><path d="m10 8.4 5.5 3.6-5.5 3.6Z" fill="currentColor" stroke-width="1"/>',
+ step:'<path d="M19 5v14M5 5l10.5 7L5 19Z" />',
+ list:'<path d="M9 5h12M9 12h12M9 19h12M3 5h.6M3 12h.6M3 19h.6"/>',
  search:'<circle cx="10.8" cy="10.8" r="7.3"/><path d="m16.3 16.3 5 5"/>',
  moon:'<path d="M20.9 14a9.1 9.1 0 0 1-11-11 9.1 9.1 0 1 0 11 11Z"/>',
  sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>',

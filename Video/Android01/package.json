@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "@remotion/cli": "4.0.551",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.551",
+    "typescript": "5.9.3"
+  },
+  "name": "android-system-01",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "render": "remotion render src/index.tsx Android01 out/Android01.mp4",
+    "check": "tsc --noEmit",
+    "fast": "node render.mjs"
+  }
+}
