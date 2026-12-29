@@ -2,9 +2,11 @@
 
 **11 个阶段 · 51 课 · 70 张图解**
 
-**[Android Framework 实验室](./Lab/index.html)**　双击 `Lab/index.html`，从点击相册图标开始，逐步观察 Binder 通信、进程创建和窗口显示。还可以模拟系统服务注册和 SystemUI 通知。
+**[Android Framework 实验室](./Lab/index.html)**　双击 `Lab/index.html` 离线运行 25 组对照实验，或进入[自由操作](./Lab/index.html#workshop)。试试故障注入，用模拟 ADB 核对进程与窗口，再从当前步骤跳到 Android 14 的 AOSP 源码。打开在线原文件需要联网。
 
-在仓库根目录用 `node Lab/cli.cjs launch` 运行启动实验，用 `node --test Lab/engine.test.cjs` 运行测试。[查看实验说明与源码](./Lab/README.md)
+**[AndroidExamples 原生工程](./AndroidExamples/)**　用 Android Studio 运行[七个原生示例](./AndroidExamples/README.md)，观察 Binder、AIDL、Handler、Activity 任务栈、窗口、通知和队列阻塞。
+
+在仓库根目录用 `node Lab/cli.cjs launch` 运行启动模拟，用 `node Lab/cli.cjs --help` 查看其他实验和对照条件。[实验说明与测试方法](./Lab/README.md)
 
 **源码专题直达**　[状态栏](#ui-status) · [QS 面板](#ui-qs) · [最近任务](#ui-recents) · [全局手势](#ui-gestures) · [Launcher3 桌面](#s11)
 

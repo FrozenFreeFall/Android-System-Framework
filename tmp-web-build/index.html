@@ -1198,7 +1198,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l3">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">03</span>　APK 里有什么，系统为什么信任一次更新</h3><button class="watch-lesson" type="button" aria-label="观看第 03 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">03</span>　APK 里有什么，系统为什么信任一次更新</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 03 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button><a class="lab-link" href="../Lab/index.html#package" title="APK 安装更新" aria-label="进入第 03 课的互动实验　APK 安装更新"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <ul>
 <li><p><strong>两条输入。</strong> 代码编译后转换为 DEX 字节码。资源编译与链接生成资源表、二进制 XML 和供代码引用的资源 ID。二者与 assets、可选的各 ABI 本地库等一起封装进 APK。Manifest 记录组件和权限等声明，二进制格式本身不提供保密性。</p>
 <figure>
@@ -1224,7 +1224,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l4">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">04</span>　用 ADB 确认设备、进程和窗口</h3><button class="watch-lesson" type="button" aria-label="观看第 04 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">04</span>　用 ADB 确认设备、进程和窗口</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 04 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button><a class="lab-link" href="../Lab/index.html#workshop" title="自由操作" aria-label="进入第 04 课的互动实验　自由操作"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>虚拟设备配置（AVD）决定模拟器使用的硬件参数和系统镜像。测试旋转、传感器输入和不同屏幕大小时，可以控制变量，逐次复现。模拟器适合复现逻辑和配置差异，厂商音频路由、显示时序等问题要结合目标设备判断。</p>
 <p><strong>ADB 由三方协作。</strong> 命令行客户端请求电脑上的 server，server 选择设备连接，设备端 adbd 执行对应服务。例如运行 <a href="https://developer.android.com/tools/adb" target="_blank" rel="noopener noreferrer">adb shell</a> 时，除了选中目标设备，还要在设备上启动相应的 shell 服务。查设备列表和进设备执行命令经过的环节不同，所以“列表可见”仍可能遇到执行权限问题。</p>
 <figure>
@@ -1276,7 +1276,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 <p class="local-links"><a href="#l5">05 Intent 匹配</a> · <a href="#l6">06 资源选择</a> · <a href="#l7">07 编码与长度</a></p></header>
 <article class="lesson" id="l5">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">05</span>　Intent 如何选中一个页面</h3><button class="watch-lesson" type="button" aria-label="观看第 05 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">05</span>　Intent 如何选中一个页面</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 05 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button><a class="lab-link" href="../Lab/index.html#stack" title="Activity 任务栈" aria-label="进入第 05 课的互动实验　Activity 任务栈"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>显式 Intent 指定组件。隐式 Intent 描述意图，由系统查找候选。先分开<strong>找得到、允许启动、允许读数据</strong>这三件事。组件已命中，仍可能受导出状态与权限限制。能打开查看器，也可能缺少读取目标 URI 的授权。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　图片查看请求先匹配过滤器，再核对启动权限和内容读取权限">
@@ -1399,7 +1399,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 <p class="local-links"><a href="#l8">08 进程与共享内存</a> · <a href="#l9">09 线程同步</a> · <a href="#l10">10 Handler 与 Looper</a></p></header>
 <article class="lesson" id="l8">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">08</span>　为什么同一个应用里的两个页面能共享数据</h3><button class="watch-lesson" type="button" aria-label="观看第 08 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">08</span>　为什么同一个应用里的两个页面能共享数据</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 08 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button><a class="lab-link" href="../Lab/index.html#memory" title="内存回收与恢复" aria-label="进入第 08 课的互动实验　内存回收与恢复"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>购物车页面改了商品数量，结算页为什么能从同一个单例读到新值？默认情况下，两个 Activity 运行在同一进程，能访问同一份内存。要解释跨页面的数据问题，先看进程边界，再看执行线程。</p>
 <p><strong>从硬件到程序。</strong> 冯·诺依曼结构统一存储指令和数据，哈佛结构将二者分开。操作系统内核管理 CPU 时间、内存和设备，用户态程序通过系统调用申请资源。</p>
 <ul>
@@ -1477,7 +1477,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l10">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">10</span>　Handler 如何切换线程，主线程为什么能一直循环</h3><button class="watch-lesson" type="button" aria-label="观看第 10 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">10</span>　Handler 如何切换线程，主线程为什么能一直循环</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 10 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button><a class="lab-link" href="../Lab/index.html#handler" title="Handler 消息队列" aria-label="进入第 10 课的互动实验　Handler 消息队列"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p><strong>谁取消息，谁执行。</strong> <code>Thread.start()</code> 启动新线程，直接调用 <code>run()</code> 仍在当前线程。普通线程可以没有 Looper，调用 <code>Looper.prepare()</code> 后，当前线程通过 ThreadLocal 关联一个 Looper，它管理一条 MessageQueue。多个 Handler 可共用它。应用主线程由 <code>ActivityThread.main()</code> 准备主 Looper，<code>ActivityThread</code> 是调度对象，内部的 <code>H</code> 是 Handler。</p>
 <ol>
 <li><strong>入队。</strong> 工作线程调用 <code>Handler(Looper.getMainLooper()).post(r)</code>。Runnable 被装入 Message 的 <code>callback</code>，<code>target</code> 指向该 Handler。在经典链表实现中，<code>MessageQueue.enqueueMessage</code> 根据预定时间 <code>when</code> 插入消息。</li>
@@ -1507,7 +1507,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 <p class="local-links"><a href="#l11">11 JNI 与 Parcel</a> · <a href="#l12">12 Binder 调用</a> · <a href="#l13">13 开机启动</a> · <a href="#l14">14 AMS、ATMS 与返回栈</a></p></header>
 <article class="lesson" id="l11">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">11</span>　从 Java 调到 Native，再跨进程</h3><button class="watch-lesson" type="button" aria-label="观看第 11 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">11</span>　从 Java 调到 Native，再跨进程</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 11 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button><a class="lab-link" href="../Lab/index.html#binderPro" title="Binder 线程池" aria-label="进入第 11 课的互动实验　Binder 线程池"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p><strong>JNI 解决同一进程内 Java 与 C/C++ 互调，Binder 解决进程之间的调用。</strong> 两者可以连续出现。看到 <code>native</code> 时，先找本地实现和当前线程，再看后面有没有真正的跨进程事务。</p>
 <ul>
 <li><strong>Java → C++。</strong> 例如 <code>native int add(int a, int b)</code> 的签名是 <code>(II)I</code>。运行时通过约定符号名或 <code>RegisterNatives</code> 找到实现。常规 JNI 函数先收到 <code>JNIEnv*</code> 和实例对象，静态方法收到的是类，再接收两个 <code>jint</code>。</li>
@@ -1530,7 +1530,8 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l12">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">12</span>　一次 AIDL 调用到底经过谁</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 12 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button><a class="lab-link" href="../Lab/index.html#binder" aria-label="进入第 12 课的互动实验"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<div class="lesson-title"><h3><span class="lesson-number">12</span>　一次 AIDL 调用到底经过谁</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 12 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button><a class="lab-link" href="../Lab/index.html#binder" title="Binder IPC" aria-label="进入第 12 课的互动实验　Binder IPC"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<p class="local-links">相关实验　<a href="../Lab/index.html#oneway">同步与 oneway</a> · <a href="../Lab/index.html#death">Binder 服务死亡</a></p>
 <p><strong>先找到服务，再调用服务。</strong> 系统服务通过 <code>addService</code> 发布名称和 Binder 引用。客户端可通过约定的句柄 0 找到该 Binder 域的 ServiceManager，再按名称查询。驱动维护服务对象对应的节点及各进程对它的引用。句柄只在持有它的进程中有意义，拿到引用后，后续业务调用通常直接经驱动到服务端。</p>
 <p>另有两种常见入口。应用调用 <code>bindService</code>，经 ContextImpl 和活动管理服务（AMS）协调，在连接成功时从 <code>onServiceConnected</code> 收到服务提供的 Binder。又如 WMS 的 <code>openSession</code> 返回专用的 <code>IWindowSession</code>，这类匿名对象无需在 ServiceManager 中另起名字。客户端还可把自己的 Binder 当参数传给服务端，供反向回调。</p>
 <p><strong>看懂源码里的两组名字。</strong> Native 层的 Bp 表示代理侧，Bn 表示接收事务的一侧。Java 的 AIDL 会为具体业务生成 Proxy 与 Stub，底下还有通用的 BinderProxy 和 Binder。业务层负责参数约定，通用层负责传事务。接口标识能检查双方是否按同一协议通信，敏感操作还要在服务端检查调用身份与权限。</p>
@@ -1588,7 +1589,8 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l13">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">13</span>　从按下电源键到桌面就绪</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 13 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:09</time></button><a class="lab-link" href="../Lab/index.html#service" aria-label="进入第 13 课的互动实验"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<div class="lesson-title"><h3><span class="lesson-number">13</span>　从按下电源键到桌面就绪</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 13 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:09</time></button><a class="lab-link" href="../Lab/index.html#service" title="系统服务" aria-label="进入第 13 课的互动实验　系统服务"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<p class="local-links">相关实验　<a href="../Lab/index.html#boot">开机与桌面</a></p>
 <p>按下电源键，Bootloader 加载 Linux 内核。内核完成基础初始化后进入用户空间。理解后面的过程要区分两件事，哪个进程决定启动桌面，哪个进程真正创建它。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　init 启动服务、Zygote 派生 system_server 和桌面进程的关系">
@@ -1610,7 +1612,8 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l14">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">14</span>　点图标后，谁创建 Activity，谁决定返回到哪</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 14 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:01</time></button><a class="lab-link" href="../Lab/index.html#launch" aria-label="进入第 14 课的互动实验"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<div class="lesson-title"><h3><span class="lesson-number">14</span>　点图标后，谁创建 Activity，谁决定返回到哪</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 14 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:01</time></button><a class="lab-link" href="../Lab/index.html#launch" title="Activity 启动" aria-label="进入第 14 课的互动实验　Activity 启动"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<p class="local-links">相关实验　<a href="../Lab/index.html#stack">Activity 任务栈</a></p>
 <p><strong>先分清记录和实例。</strong> 系统侧 <code>ActivityRecord</code> 保存调度信息，应用侧 <code>Activity</code> 实例执行生命周期。Android 4.x 中，AMS（ActivityManagerService）负责进程、组件状态与任务调度，ActivityStack 管理页面记录的顺序与状态。在 Android 14 中，活动与任务调度已拆分，可从 <a href="https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/wm/ActivityTaskManagerService.java" target="_blank" rel="noopener noreferrer">ActivityTaskManagerService</a> 跟进 Activity 与任务调度，进程管理继续看 AMS。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　桌面、系统服务、Zygote 和新应用进程协作完成冷启动">
@@ -1683,7 +1686,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 <p>先跟着播放器窗口从创建走到首帧，再沿一次触摸从屏幕回到播放按钮。这两条路径在应用里的 <code>ViewRootImpl</code> 交汇。下面用 Android 4.2–4.3 解释经典实现，源码链接统一定位到 Android 14（<code>android-14.0.0_r1</code>），便于对比版本间的实现差异。</p></header>
 <article class="lesson" id="l15">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">15</span>　一个窗口如何容纳整棵 View 树</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 15 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:04</time></button><a class="lab-link" href="../Lab/index.html#window" aria-label="进入第 15 课的互动实验"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<div class="lesson-title"><h3><span class="lesson-number">15</span>　一个窗口如何容纳整棵 View 树</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 15 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:04</time></button><a class="lab-link" href="../Lab/index.html#window" title="窗口管理" aria-label="进入第 15 课的互动实验　窗口管理"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>播放器里，换歌名只需更新控件，弹出普通 <code>Dialog</code> 却多了一个窗口。怎样判断操作落在哪一层？先看最小的 <code>SampleWindow</code> 示例。具备相应权限和有效令牌时，可以直接申请窗口、取画布、画移动方块，无须创建 Activity。也可以把一个 <code>Button</code> 作为根控件交给 <code>WindowManager.addView</code>，点击后移除。普通 Activity 则通过 <code>PhoneWindow</code> 把标题、内容等组装成一棵树。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　播放器窗口的控件树、WMS 窗口记录和 SurfaceFlinger 图层如何协作">
@@ -1731,7 +1734,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l16">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">16</span>　从 setContentView 到真正可见</h3><button class="watch-lesson" type="button" aria-label="观看第 16 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:11</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">16</span>　从 setContentView 到真正可见</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 16 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:11</time></button><a class="lab-link" href="../Lab/index.html#window" title="窗口管理" aria-label="进入第 16 课的互动实验　窗口管理"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　首次显示的时序，从 onResume、窗口登记、尺寸协商到提交首帧并允许显示">
   <img src="../Diagrams/16-first-frame.png" width="1800" height="1236" loading="lazy" decoding="async" alt="首次显示的时序，从 onResume、窗口登记、尺寸协商到提交首帧并允许显示">
@@ -1782,7 +1785,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l18">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">18</span>　一次遍历为什么可能测量两次</h3><button class="watch-lesson" type="button" aria-label="观看第 18 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:16</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">18</span>　一次遍历为什么可能测量两次</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 18 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:16</time></button><a class="lab-link" href="../Lab/index.html#draw" title="View 绘制与掉帧" aria-label="进入第 18 课的互动实验　View 绘制与掉帧"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p><a href="https://android.googlesource.com/platform/frameworks/base/+/android-14.0.0_r1/core/java/android/view/ViewRootImpl.java#2907" target="_blank" rel="noopener noreferrer">ViewRootImpl.performTraversals</a> 把窗口空间变成每个 View 的实际位置。一次遍历可分为五步，具体执行哪些取决于当前状态。</p>
 <div class="scroll-table" tabindex="0" role="region" aria-label="知识点对照表"><table>
 <thead>
@@ -1836,7 +1839,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l19">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">19</span>　从 Canvas 到图层，怎样判断绘制开销</h3><button class="watch-lesson" type="button" aria-label="观看第 19 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:16</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">19</span>　从 Canvas 到图层，怎样判断绘制开销</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 19 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:16</time></button><a class="lab-link" href="../Lab/index.html#draw" title="View 绘制与掉帧" aria-label="进入第 19 课的互动实验　View 绘制与掉帧"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>沿 <a href="https://android.googlesource.com/platform/frameworks/base/+/android-14.0.0_r1/core/java/android/view/View.java#23861" target="_blank" rel="noopener noreferrer">View.draw</a> 看，一棵树通常按背景、自身内容（<code>onDraw</code>）、子树（<a href="https://android.googlesource.com/platform/frameworks/base/+/android-14.0.0_r1/core/java/android/view/ViewGroup.java#4246" target="_blank" rel="noopener noreferrer">dispatchDraw</a>）、滚动条等装饰的顺序绘制。以按钮为例，按压态改变时背景 Drawable 可通过 <code>Drawable.Callback</code> 通知 View 重绘。父容器绘制子项前保存画布状态，应用位移、裁剪和变换，完成后恢复，避免影响兄弟控件。子项局部的脏区域向上汇总时也要换算坐标。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　歌名改变后，歌名指令重录，封面和按钮指令可继续复用">
@@ -1880,7 +1883,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l20">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">20</span>　从触摸屏到目标窗口</h3><button class="watch-lesson" type="button" aria-label="观看第 20 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:25</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">20</span>　从触摸屏到目标窗口</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 20 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:25</time></button><a class="lab-link" href="../Lab/index.html#input" title="触摸分发" aria-label="进入第 20 课的互动实验　触摸分发"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　EventHub、InputReader、InputDispatcher 与窗口线程之间的输入和反馈通道">
   <img src="../Diagrams/20-input-channel.png" width="1800" height="1047" loading="lazy" decoding="async" alt="EventHub、InputReader、InputDispatcher 与窗口线程之间的输入和反馈通道">
@@ -1903,7 +1906,8 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l21">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">21</span>　从窗口到按钮，事件为什么会突然取消</h3><button class="watch-lesson" type="button" aria-label="观看第 21 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:28</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">21</span>　从窗口到按钮，事件为什么会突然取消</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 21 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:28</time></button><a class="lab-link" href="../Lab/index.html#gesture" title="全局手势" aria-label="进入第 21 课的互动实验　全局手势"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<p class="local-links">相关实验　<a href="../Lab/index.html#input">触摸分发</a></p>
 <p>Android 4.3 起可沿 <code>ViewRootImpl</code> 的 <code>InputStage</code> 链追踪输入。每个阶段可消费、继续转交，或暂缓以等待异步结果。输入法与控件都可能成为处理终点，最后仍须向派发器反馈。</p>
 <p><strong>按键先分两层焦点。</strong> WMS 选中窗口，窗口里的 ViewGroup 再沿焦点子项链寻找控件。触摸模式会限制普通控件直接获取焦点，父容器也可配置优先自己、优先子项或阻止子项获焦。方向键导航由 <code>FocusFinder</code> 结合方向和位置寻找候选。按键可先经过 <code>dispatchKeyEventPreIme</code>，再交给适用的输入法，未被消费时才继续送到常规按键回调。</p>
 <p><strong>触摸先找入口，再看谁接下手势。</strong> 普通 Activity 的 <code>DecorView</code> 先把事件交给 <code>Activity.dispatchTouchEvent</code>。默认实现通过 <code>PhoneWindow.superDispatchTouchEvent</code> 回到 DecorView 的父类分发逻辑，因此不会递归调用同一入口。树中无人消费时才轮到 <code>Activity.onTouchEvent</code> 兜底。</p>
@@ -1954,7 +1958,8 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l22">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">22</span>　输入 ANR 该查谁在等谁</h3><button class="watch-lesson" type="button" aria-label="观看第 22 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:22</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">22</span>　输入 ANR 该查谁在等谁</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 22 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:22</time></button><a class="lab-link" href="../Lab/index.html#anr" title="ANR 与锁等待" aria-label="进入第 22 课的互动实验　ANR 与锁等待"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<p class="local-links">相关实验　<a href="../Lab/index.html#binderWait">ANR 与远程等待</a></p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　输入派发超时的两条路径，一条等待焦点窗口，另一条等待应用回执">
   <img src="../Diagrams/22-anr-waits.png" width="1800" height="1089" loading="lazy" decoding="async" alt="输入派发超时的两条路径，一条等待焦点窗口，另一条等待应用回执">
@@ -2029,7 +2034,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l24">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">24</span>　一块图形缓冲区怎样循环使用</h3><button class="watch-lesson" type="button" aria-label="观看第 24 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:29</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">24</span>　一块图形缓冲区怎样循环使用</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 24 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:29</time></button><a class="lab-link" href="../Lab/index.html#surface" title="BufferQueue 合成" aria-label="进入第 24 课的互动实验　BufferQueue 合成"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p><code>ANativeWindow</code> 提供生产端接口，Android 的 <code>Surface</code> 可作为这个入口。Gralloc 按宽高、像素格式和用途分配图形内存。BufferQueue 跟踪槽位、所有权和同步信息。Layer 是合成器处理的图层，具有位置、层序、裁剪等状态。传统帧缓冲（Framebuffer）承载最终输出。应用只操作分给自己的缓冲区，不直接改写整块屏幕。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　BufferQueue 缓冲区的四种槽位状态，取消与归还两种回路，以及硬件完成信号">
@@ -2050,7 +2055,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l25">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">25</span>　为什么 draw 结束，屏幕却还没变</h3><button class="watch-lesson" type="button" aria-label="观看第 25 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:33</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">25</span>　为什么 draw 结束，屏幕却还没变</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 25 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:33</time></button><a class="lab-link" href="../Lab/index.html#draw" title="View 绘制与掉帧" aria-label="进入第 25 课的互动实验　View 绘制与掉帧"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <ol>
 <li><strong>定节奏。</strong> VSync 提供与显示刷新对齐的时序。Android 4.3 可由硬件回调或软件定时源经 <code>EventThread</code> 分发。应用端的 <a href="https://android.googlesource.com/platform/frameworks/base/+/android-14.0.0_r1/core/java/android/view/Choreographer.java#784" target="_blank" rel="noopener noreferrer">Choreographer.doFrame</a> 依次安排输入、动画、遍历等回调。SurfaceFlinger 另有自己的合成时机。</li>
 <li><strong>取新内容。</strong> SurfaceFlinger 处理位置、层序等事务，按时机选定本帧采用的缓冲区。Android 14 可从 <a href="https://android.googlesource.com/platform/frameworks/native/+/android-14.0.0_r1/services/surfaceflinger/SurfaceFlinger.cpp#2374" target="_blank" rel="noopener noreferrer">commit</a> 找到 <a href="https://android.googlesource.com/platform/frameworks/native/+/android-14.0.0_r1/services/surfaceflinger/SurfaceFlinger.cpp#4077" target="_blank" rel="noopener noreferrer">latchBuffers</a>。只有位置改变时，可复用旧像素。</li>
@@ -2126,7 +2131,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l27">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">27</span>　音量、焦点、路由为什么要分开查</h3><button class="watch-lesson" type="button" aria-label="观看第 27 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:43</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">27</span>　音量、焦点、路由为什么要分开查</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 27 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:43</time></button><a class="lab-link" href="../Lab/index.html#audio" title="音频焦点与路由" aria-label="进入第 27 课的互动实验　音频焦点与路由"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　从播放焦点、当前音量和路由设备分别排查无声问题">
   <img src="../Diagrams/27-route.png" width="1800" height="909" loading="lazy" decoding="async" alt="从播放焦点、当前音量和路由设备分别排查无声问题">
@@ -2175,7 +2180,8 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 <p class="local-links"><a href="#l29">29 状态栏与通知</a> · <a href="#l30">30 导航与最近任务</a> · <a href="#l31">31 壁纸</a> · <a href="#l32">32 桌面小部件</a></p></header>
 <article class="lesson" id="l29">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">29</span>　SystemUI 源码图解｜状态栏、通知和快捷设置</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 29 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:53</time></button><a class="lab-link" href="../Lab/index.html#notification" aria-label="进入第 29 课的互动实验"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<div class="lesson-title"><h3><span class="lesson-number">29</span>　SystemUI 源码图解｜状态栏、通知和快捷设置</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 29 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:53</time></button><a class="lab-link" href="../Lab/index.html#notification" title="SystemUI 通知" aria-label="进入第 29 课的互动实验　SystemUI 通知"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<p class="local-links">相关实验　<a href="../Lab/index.html#pending">点击通知与跳转</a> · <a href="../Lab/index.html#systemui">状态栏与快捷设置</a></p>
 <blockquote>
 <p><strong>源码导读</strong>　<a href="#ui-map">屏幕分区</a> → <a href="#ui-start">启动与恢复</a> → <a href="#ui-status">状态栏</a> → <a href="#ui-notif">通知更新</a> → <a href="#ui-click">点击目标</a> → <a href="#ui-qs">下拉 QS</a> → <a href="#ui-tiles">磁贴排序与刷新</a> → <a href="#ui-lock">锁屏</a> → <a href="#l30">导航与遮挡</a> → <a href="#ui-debug">故障排查</a> → <a href="#ui-recents">最近任务</a> → <a href="#ui-gestures">全局手势</a> → <a href="#s11">Launcher3</a></p>
 </blockquote>
@@ -2519,7 +2525,8 @@ manager.notify(&quot;mail&quot;, mailId, builder.build())
 
 <article class="lesson" id="l30">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">30</span>　系统栏、窗口遮挡、最近任务与全局手势</h3><button class="watch-lesson" type="button" aria-label="观看第 30 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:46</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">30</span>　系统栏、窗口遮挡、最近任务与全局手势</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 30 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:46</time></button><a class="lab-link" href="../Lab/index.html#recents" title="最近任务" aria-label="进入第 30 课的互动实验　最近任务"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<p class="local-links">相关实验　<a href="../Lab/index.html#gesture">全局手势</a></p>
 <blockquote>
 <p><strong>Android 14 源码专题</strong>　<a href="#ui-recents">最近任务与卡片</a> · <a href="#ui-gestures">全局手势与返回</a> · <a href="#l51">桌面状态切换</a></p>
 </blockquote>
@@ -2835,7 +2842,7 @@ ViewCompat.requestApplyInsets(composer)  // 此时 composer 已附着到窗口
 
 <article class="lesson" id="l34">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">34</span>　安装器点了确认，谁真正修改包状态</h3><button class="watch-lesson" type="button" aria-label="观看第 34 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:50</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">34</span>　安装器点了确认，谁真正修改包状态</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 34 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:50</time></button><a class="lab-link" href="../Lab/index.html#package" title="APK 安装更新" aria-label="进入第 34 课的互动实验　APK 安装更新"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>Android 4.2 的 PackageInstaller 没有桌面入口，其他应用仍能通过安装与卸载 Intent 打开它。确认页收集选择，再显式启动内部进度页。<strong>用户确认、服务受理、安装成功</strong>依次发生，每个阶段都可能中止。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　图 34　文件安装的确认、提交、校验、写入与结果回调。校验失败也会向进度页返回结果">
@@ -2906,7 +2913,7 @@ ViewCompat.requestApplyInsets(composer)  // 此时 composer 已附着到窗口
 
 <article class="lesson" id="l36">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">36</span>　Wi-Fi 开关、蓝牙发现与流量统计</h3><button class="watch-lesson" type="button" aria-label="观看第 36 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:11</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">36</span>　Wi-Fi 开关、蓝牙发现与流量统计</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 36 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:11</time></button><a class="lab-link" href="../Lab/index.html#systemui" title="状态栏与快捷设置" aria-label="进入第 36 课的互动实验　状态栏与快捷设置"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>从 <code>Settings.onBuildHeaders</code> 追到 <code>settings_headers.xml</code>，可定位列表入口。以新增开机动画开关为例，XML 决定放在哪里，页面处理点击，控制类负责提交请求并同步实际状态。Wi-Fi 开关展示了其中最容易出错的一步。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　图 36　Wi-Fi 请求受理后暂时禁用开关，等待状态广播。模块开启后还需关联、认证、获取地址并验证可达性">
@@ -3028,7 +3035,7 @@ ViewCompat.requestApplyInsets(composer)  // 此时 composer 已附着到窗口
 
 <article class="lesson" id="l40">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">40</span>　Launcher2 如何还原用户桌面</h3><button class="watch-lesson" type="button" aria-label="观看第 40 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:18</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">40</span>　Launcher2 如何还原用户桌面</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 40 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:18</time></button><a class="lab-link" href="../Lab/index.html#launcher" title="Launcher 桌面" aria-label="进入第 40 课的互动实验　Launcher 桌面"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>CM 10.1 的 Trebuchet 沿用 Launcher2 的桌面模型。<strong>Workspace</strong> 保存用户摆放的快捷方式、文件夹与小部件，<strong>All Apps</strong> 列出可以启动的应用入口。一个应用能有多个入口，也可能没有桌面快捷方式。下面从一组记录还原屏幕上的布局。</p>
 <p><strong>先看数据从哪来。</strong> <code>LauncherProvider</code> 创建 <code>launcher.db</code> 的 <code>favorites</code> 表，尝试迁入旧数据。需要初始化时，再按设备是否支持通话选择默认桌面 XML。以后根据用户已保存的记录加载。<code>LauncherApplication</code> 持有共享模型，Launcher 装载布局并注册回调。</p>
 <p><strong>练习｜四列网格能否放下这三项？</strong> 假设表中三条记录都在桌面容器 <code>container = -100</code>、同一页 <code>screen = 0</code>，坐标从零开始。</p>
@@ -3086,7 +3093,7 @@ ViewCompat.requestApplyInsets(composer)  // 此时 composer 已附着到窗口
 
 <article class="lesson" id="l41">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">41</span>　桌面拖放为什么会出现图标重复或重启后归位</h3><button class="watch-lesson" type="button" aria-label="观看第 41 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:24</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">41</span>　桌面拖放为什么会出现图标重复或重启后归位</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 41 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:24</time></button><a class="lab-link" href="../Lab/index.html#launcher" title="Launcher 桌面" aria-label="进入第 41 课的互动实验　Launcher 桌面"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>继续使用上一课的相机 22 和工具文件夹 23。假设已修正冲突，相机位于 <code>(3, 1)</code>。现在把相机拖进文件夹。对照 <a href="#l50">Android 14 的拖放图</a> 看记录归属如何变化，下面沿 Launcher2 的代码查错。</p>
 <p><code>Workspace</code> 管理分页，每一屏由 <code>CellLayout</code> 记录网格占用，<code>Hotseat</code> 是底座。<code>DragLayer</code> 承接顶层触摸与拖动显示，<code>DragController</code> 找目标并协调双方。拖动时搜索栏切换为目标区。松手后先看 <code>acceptDrop</code> 是否允许接收，成功才执行 <code>onDrop</code>，再由 <code>onDropCompleted</code> 通知来源处理结果。</p>
 <figure>
@@ -3186,7 +3193,7 @@ ViewCompat.requestApplyInsets(composer)  // 此时 composer 已附着到窗口
 
 <article class="lesson" id="l44">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">44</span>　ROM、系统应用与 Root 各自代表什么</h3><button class="watch-lesson" type="button" aria-label="观看第 44 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:03</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">44</span>　ROM、系统应用与 Root 各自代表什么</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 44 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:03</time></button><a class="lab-link" href="../Lab/index.html#permission" title="权限与 AppOps" aria-label="进入第 44 课的互动实验　权限与 AppOps"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <ul>
 <li><strong>ROM</strong> 在 Android 定制场景中通常指系统发行内容或安装包。按来源可分官方与第三方，按安装环境又可分引导加载器处理的镜像包和 Recovery 处理的更新包。两种分类彼此独立。</li>
 <li><strong>预装位置</strong> 决定应用随哪份系统内容交付，<strong>签名</strong> 参与更新身份与签名权限判断，<strong>进程 UID</strong> 标识实际执行身份。例如应用预装在 <code>/system/app</code>，也不能据此断定它使用平台签名，或有权执行某项系统操作。</li>
@@ -3208,7 +3215,7 @@ ViewCompat.requestApplyInsets(composer)  // 此时 composer 已附着到窗口
 
 <article class="lesson" id="l45">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">45</span>　CM 如何把身份识别、用户确认和权限执行分开</h3><button class="watch-lesson" type="button" aria-label="观看第 45 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:07</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">45</span>　CM 如何把身份识别、用户确认和权限执行分开</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 45 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:07</time></button><a class="lab-link" href="../Lab/index.html#permission" title="权限与 AppOps" aria-label="进入第 45 课的互动实验　权限与 AppOps"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>在 CyanogenMod 10.1 中，执行端需要知道“谁要求做什么”，授权界面负责让用户做决定。收到请求时，原生侧先识别请求者和目标操作，检查已有策略。需要交互时由授权页面展示调用方及可选时长，双方通过本地套接字传递请求与决定，执行端依据结果允许或拒绝。Android 的 <code>am</code> 命令可以请求启动 Activity、发送广播或启动服务，承担的是组件调度。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　已有授权决定与未匹配策略时的不同分支，决定可为允许或拒绝">
@@ -3320,7 +3327,7 @@ ViewCompat.requestApplyInsets(composer)  // 此时 composer 已附着到窗口
 </blockquote></header>
 <article class="lesson" id="l48">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">48</span>　开机后，系统怎么知道该显示哪个桌面</h3><button class="watch-lesson" type="button" aria-label="观看第 48 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">48</span>　开机后，系统怎么知道该显示哪个桌面</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 48 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button><a class="lab-link" href="../Lab/index.html#boot" title="开机与桌面" aria-label="进入第 48 课的互动实验　开机与桌面"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p><strong>先认识三个名字。</strong> Home 是系统要找的“主屏幕”角色，Launcher3 是能接这个角色的桌面应用，Quickstep 是其中处理最近任务和导航动画的一组代码。你换了默认桌面，回家时看到的图标排布会变，侧滑返回和最近任务仍有各自的处理路径。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　图 L1　桌面小部件、图标、文件夹、底座与全部应用列表对照，移除桌面图标仍能从抽屉启动">
@@ -3378,7 +3385,7 @@ ViewCompat.requestApplyInsets(composer)  // 此时 composer 已附着到窗口
 
 <article class="lesson" id="l49">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">49</span>　图标从哪里来，为什么先亮出当前这一屏</h3><button class="watch-lesson" type="button" aria-label="观看第 49 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:16</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">49</span>　图标从哪里来，为什么先亮出当前这一屏</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 49 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:16</time></button><a class="lab-link" href="../Lab/index.html#launcher" title="Launcher 桌面" aria-label="进入第 49 课的互动实验　Launcher 桌面"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>想象一下搬家。上一次收拾好的桌面要按原位还原，抽屉里还得列出现在能打开的应用。这两件事需要两份数据。<strong>桌面读摆放记录，抽屉查可启动入口。</strong></p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　图 L2　Launcher 的模型线程依次加载桌面记录、全部应用、深度快捷方式与小部件目录，并交给主线程更新">
@@ -3432,7 +3439,7 @@ ViewCompat.requestApplyInsets(composer)  // 此时 composer 已附着到窗口
 
 <article class="lesson" id="l50">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">50</span>　把邮件拖进文件夹，松手后怎样记住新位置</h3><button class="watch-lesson" type="button" aria-label="观看第 50 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:12</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">50</span>　把邮件拖进文件夹，松手后怎样记住新位置</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 50 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:12</time></button><a class="lab-link" href="../Lab/index.html#launcher" title="Launcher 桌面" aria-label="进入第 50 课的互动实验　Launcher 桌面"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>桌面把位置分成两层。<strong>先记这个图标归谁管，再记它在里面排在哪里。</strong> 假设桌面邮件图标的记录编号为 42，“工具”文件夹编号为 90，里面已经有两个图标。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　图 L3　邮件图标从桌面的第 2 列第 1 行拖入已有两个图标的文件夹，原 ID 42 保留，container 从负 100 改成 90">
@@ -3486,7 +3493,8 @@ ViewCompat.requestApplyInsets(composer)  // 此时 composer 已附着到窗口
 
 <article class="lesson" id="l51">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">51</span>　桌面上滑、点应用、点最近任务，分别走哪条路</h3><button class="watch-lesson" type="button" aria-label="观看第 51 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:11</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">51</span>　桌面上滑、点应用、点最近任务，分别走哪条路</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 51 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:11</time></button><a class="lab-link" href="../Lab/index.html#stack" title="Activity 任务栈" aria-label="进入第 51 课的互动实验　Activity 任务栈"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
+<p class="local-links">相关实验　<a href="../Lab/index.html#recents">最近任务</a></p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　图 L4　桌面 NORMAL、全部应用 ALL_APPS 与最近任务 OVERVIEW 三种状态">
   <img src="../Launcher/l4-states.png" width="1800" height="1215" loading="lazy" decoding="async" alt="图 L4　桌面 NORMAL、全部应用 ALL_APPS 与最近任务 OVERVIEW 三种状态">

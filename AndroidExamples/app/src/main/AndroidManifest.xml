@@ -1,0 +1,29 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:icon="@drawable/ic_lab"
+        android:dataExtractionRules="@xml/extraction_rules"
+        android:label="@string/app_name"
+        android:theme="@style/LabTheme">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".BinderDemo" android:exported="false" />
+        <activity android:name=".AIDLDemo" android:exported="false" />
+        <activity android:name=".HandlerDemo" android:exported="false" />
+        <activity android:name=".ActivityStackDemo" android:exported="false" />
+        <activity android:name=".ActivityStackDemo$Detail" android:exported="false" />
+        <activity android:name=".WindowDemo" android:exported="false" />
+        <activity android:name=".NotificationDemo" android:exported="false" />
+        <activity android:name=".ANRDemo" android:exported="false" />
+
+        <!-- 服务仅允许本应用显式绑定，两个独立进程会走真正的 Binder 事务。 -->
+        <service android:name=".RawBinderService" android:process=":raw" android:exported="false" />
+        <service android:name=".CalculatorService" android:process=":aidl" android:exported="false" />
+    </application>
+</manifest>

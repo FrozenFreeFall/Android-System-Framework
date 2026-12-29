@@ -72,6 +72,36 @@
 .values div {width:33.33%}
 .values div + div {border-left:1px solid var(--rule)}
 .values strong {font-size:2.3cqw;display:block;color:var(--ink)}
+.extended-map .actor {gap:1.7cqw;padding:0 2.4cqw}
+.extended-map .actor.long-name strong {font-size:2.65cqw}
+.extended-map .actor-text>span {font-size:2.24cqw}
+.extended-map .callout {font-size:2.35cqw;line-height:1.65}
+.extended-map .values {width:96%;left:2%;font-size:2.2cqw}
+.extended-map .values strong {font-size:2.5cqw}
+.extended-map .task-preview {
+  position:absolute;top:38%;left:2%;width:96%;height:38%;
+  display:grid;grid-template-rows:auto 1fr 1fr;gap:1.25cqw;
+  background:var(--paper);border:1px solid var(--rule);border-radius:2cqw;
+  padding:2cqw 2.7cqw;color:var(--ink);font-size:2.4cqw;
+}
+.extended-map .task-heading,.extended-map .task-row {display:flex;align-items:center}
+.extended-map .task-heading {justify-content:space-between;font-weight:650}
+.extended-map .task-heading span {font-size:2.1cqw;color:var(--muted);font-weight:400}
+.extended-map .task-row {border-radius:1.3cqw;background:var(--tint);color:var(--text);padding:0 2cqw}
+.extended-map .task-row span {width:16cqw;font-weight:600}
+.extended-map .task-row.selected {color:var(--green);background:var(--pale)}
+.extended-map .task-row code {white-space:nowrap;font-size:2.2cqw}
+@container (max-width:480px) {
+  .extended-map .actor {gap:1.4cqw;padding:0 1.8cqw}
+  .extended-map .actor strong {font-size:3.5cqw}
+  .extended-map .actor.long-name strong,.extended-map .actor[data-node=audio] strong {font-size:2.98cqw}
+  .extended-map .actor .actor-text>span {font-size:2.85cqw}
+  .extended-map .callout {font-size:3cqw;line-height:1.58}
+  .extended-map .values {font-size:2.7cqw;padding:1.3cqw 0}
+  .extended-map .values strong {font-size:2.88cqw}
+  .extended-map .task-heading,.extended-map .task-row {font-size:3cqw}
+  .extended-map .task-heading span,.extended-map .task-row code {font-size:2.64cqw}
+}
 @media (prefers-reduced-motion:reduce) {
   .edge circle {display:none}
   * {transition:none!important;animation:none!important}

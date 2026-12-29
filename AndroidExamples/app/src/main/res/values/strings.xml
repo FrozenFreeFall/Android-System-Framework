@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Framework 实验室</string>
+    <string name="child_label">我是同一棵视图树中的子 View</string>
+</resources>

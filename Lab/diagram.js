@@ -14,6 +14,7 @@ const labDiagram = (() => {
     nms: ['NMS', '通知管理服务', 'system', 'bell', 'NotificationManagerService 校验发布条件，维护系统中的通知记录，并向监听端分发变更。'],
     systemui: ['SystemUI', '系统界面进程', 'app', 'phone', 'SystemUI 接收来自系统服务的通知回调，构建列表并绑定视图。服务端保存记录与界面展示发生在不同阶段。']
   };
+  Object.assign(nodes, window.ExtraLab?.nodes, window.RuntimeLab?.nodes);
   const categories = {app: '应用进程', system: '系统服务', native: '独立系统进程', kernel: '内核驱动'};
 
   // 坐标使用 600 × 430 画布。水平并排的节点共享基线，中心列给调用名称留出空间。
@@ -40,16 +41,96 @@ const labDiagram = (() => {
     notification: ['app', 'systemui', 'nms']
   };
 
+  // 同一实验两条路径共用坐标，跳过的节点保留在原位，便于对照。
+  const maps = {
+    boot: ['bootloader', 'kernel', 'zygote', 'init', 'launcher', 'server'],
+    stack: ['atms', 'wms', 'app'],
+    handler: ['worker', 'looper', 'queue'],
+    binderPro: ['proxy', 'binder', 'stub', 'pool'],
+    anr: ['worker', 'app', 'ams', 'dispatcher'],
+    draw: ['choreographer', 'app', 'surface', 'render'],
+    input: ['dispatcher', 'child', 'group'],
+    package: ['installer', 'permission', 'pms'],
+    memory: ['app', 'lmkd', 'ams'],
+    surface: ['app', 'surface', 'buffer'],
+    launcher: ['database', 'launcher', 'model'],
+    permission: ['app', 'camera', 'ops', 'permission'],
+    audio: ['app', 'policy', 'audio'],
+    systemui: ['wms', 'wifi', 'systemui'],
+    gesture: ['app', 'dispatcher', 'atms', 'launcher'],
+    death: ['manager', 'app', 'backup', 'binder'],
+    oneway: ['app', 'backup', 'binder'],
+    binderWait: ['dispatcher', 'ams', 'app', 'binder', 'backup']
+  };
+
+  function positions(keys) {
+    const ys = keys.length > 4 ? [6, 119, 232] : [42, 212];
+    return Object.fromEntries(keys.map((key, i) => {
+      const single = i % 2 === 0 && i === keys.length - 1;
+      return [key, [single ? 184 : i % 2 ? 356 : 12, ys[Math.floor(i / 2)], 232, 74]];
+    }));
+  }
+
+  // 由节点边缘计算曲线，沿反向调用时箭头也反向。标签避开节点，留在行间。
+  function route(a, b, method, dense) {
+    const [x, y, w, h] = a;
+    const margin = Math.max(92, method.length * 5.7 + 14);
+    if (a === b) {
+      const center = Math.min(600 - margin, Math.max(margin, x + w/2));
+      return ['', center, y + h + (dense ? 19 : 22)];
+    }
+    if (y === b[1]) {
+      const right = x < b[0];
+      const d = 'M' + (right ? x + w : x) + ' ' + (y + h / 2) + 'H' + (right ? b[0] : b[0] + w);
+      return [d, 300, dense ? y + h + 19 : y - 22];
+    }
+    const down = y < b[1];
+    const mid = (y + b[1] + h) / 2;
+    const top = down ? y + h : y, end = down ? b[1] : b[1] + h;
+    const cx = x + w / 2;
+    if (x === b[0]) {
+      const offset = Math.min(172, method.length * 4.9 + 24);
+      return ['M' + cx + ' ' + top + 'V' + end, cx + (x < 184 ? offset : -offset), mid];
+    }
+    const right = x < b[0];
+    if (Math.abs(x - b[0]) > w) {
+      const startX = right ? x + w : x, endX = right ? b[0] : b[0] + w;
+      const startY = y + h / 2, endY = b[1] + h / 2;
+      return ['M' + startX + ' ' + startY + 'C300 ' + startY + ' 300 ' + endY + ' ' + endX + ' ' + endY, 300, mid];
+    }
+    const tx = cx + (down ? 0 : right ? 52 : -52);
+    const bx = b[0] + w / 2 + (down ? right ? -52 : 52 : 0);
+    return ['M' + tx + ' ' + top + 'C' + tx + ' ' + mid + ' ' + bx + ' ' + mid + ' ' + bx + ' ' + end,
+      (tx + bx) / 2, mid - (dense ? 0 : 19)];
+  }
+
+  // 自由操作、最近任务、通知跳转的参与者随操作变化。上方跟踪本次调用，下方保留最近两个任务。
+  function taskPanel(state) {
+    const tasks = (state.stacks || []).slice(-2).reverse();
+    const rows = tasks.map(task => {
+      const pages = task.pages.slice(-2).map(p => p.name + (p.instance == null ? ' (历史)' : ' #' + p.instance));
+      return '<div class="task-row' + (task.id === state.taskId ? ' selected' : '') + '">' +
+        '<span>Task ' + task.id + '</span><code>' + (task.pages.length > 2 ? '… → ' : '') +
+        pages.join(' → ') + '</code></div>';
+    }).join('');
+    return '<div class="task-preview"><div class="task-heading">最近任务<span>' + (state.focus || 'Launcher') +
+      ' · 当前焦点</span></div>' + (rows || '<div class="task-row"><span>Home</span><code>Launcher</code></div>') + '</div>';
+  }
+
   function graph(id, steps, index, icon) {
     const step = steps[index];
-    const groups = id === 'launch' ? launch : Object.fromEntries(
-      layouts[id].map((key, i) => [key, [[28, 47], [370, 47], [199, 248]][i]])
-    );
+    const extended = id !== 'launch' && !Object.hasOwn(layouts, id);
+    const local = extended && !maps[id];
+    const keys = local ? [...new Set([step.from, step.to])] : maps[id];
+    const groups = extended ? positions(keys) : id === 'launch' ? launch :
+      Object.fromEntries(layouts[id].map((key, i) => [key, [[28, 47], [370, 47], [199, 248]][i]]));
+    const dense = extended && keys.length > 4;
     const types = new Set(Object.keys(groups).map(key => nodes[key][2]));
+    const legendText = id === 'boot' ? { ...categories, native: '系统底层', kernel: 'Linux 内核' } : categories;
     const legend = [...types].map(type =>
-      '<span class="' + type + '">' + categories[type] + '</span>').join('');
+      '<span class="' + type + '">' + legendText[type] + '</span>').join('');
     const active = step.from + '-' + step.to;
-    const participants = new Set(steps.flatMap(s => [s.from, s.to]));
+    const participants = new Set((local ? [step] : steps).flatMap(s => [s.from, s.to]));
     const failed = step.error ? ' failed' : '';
     let html = '';
     if (id === 'launch') {
@@ -60,7 +141,8 @@ const labDiagram = (() => {
       const role = key === step.to ? 'target' : key === step.from ? 'origin' : participants.has(key) ? '' : 'skipped';
       const subtitle = key === 'app' && id === 'launch' && step.state.pid ?
         '相册 · PID ' + step.state.pid : description;
-      const cls = 'actor ' + type + ' ' + role + (role === 'target' ? failed : '') + (w > 300 ? ' wide' : '');
+      const cls = 'actor ' + type + ' ' + role + (role === 'target' ? failed : '') + (w > 300 ? ' wide' : '') +
+        (extended && name.length >= 13 ? ' long-name' : '');
       const style = 'left:' + x/6 + '%;top:' + y/4.3 + '%;width:' + w/6 + '%;height:' + h/4.3 + '%';
       html += '<button data-node="' + key + '" class="' + cls + '" style="' + style + '" title="查看 ' + name + ' 的职责">' +
         '<span class="glyph">' + icon(glyph) + '</span><span class="actor-text"><strong>' + name +
@@ -68,7 +150,8 @@ const labDiagram = (() => {
     }
 
     const edges = new Map();
-    steps.forEach((s, i) => {
+    if (local && step.from !== step.to) edges.set('current', index);
+    if (!local) steps.forEach((s, i) => {
       if (s.from === s.to) return;
       const key = s.from + '-' + s.to;
       const pair = [s.from, s.to].sort().join('-');
@@ -82,7 +165,8 @@ const labDiagram = (() => {
       const {from, to, method} = steps[i];
       const key = from + '-' + to;
       const current = key === active;
-      const [d, x, y] = id === 'launch' ? routes[key] : connect(groups[from], groups[to]);
+      const [d, x, y] = extended ? route(groups[from], groups[to], method, dense) :
+        id === 'launch' ? routes[key] : connect(groups[from], groups[to]);
       const style = current ? 'active' + failed : i < index ? 'passed' : 'future';
       const dim = id === 'launch' && ['atms-app', 'app-ams'].includes(active) && !current;
       arrows += '<g class="edge ' + style + (dim ? ' dim' : '') + '" data-jump="' + i + '"><title>' + method +
@@ -91,14 +175,19 @@ const labDiagram = (() => {
         (current ? '<circle r="5"><animateMotion dur="1.8s" repeatCount="indefinite" path="' + d + '"/></circle>' : '') + '</g>';
       if (current) label = callout(method, x, y, failed);
     }
-    if (step.from === step.to) {
+    if (extended && step.from === step.to) {
+      const [, x, y] = route(groups[step.from], groups[step.to], step.method, dense);
+      label = callout(step.method, x, y, failed);
+    } else if (step.from === step.to) {
       const [x, y, w = 202] = groups[step.from];
       label = callout(step.method, x + w/2, y + (step.from === 'surface' && id === 'launch' ? -20 : 86), failed);
     }
     const markers = ['later','done','now','danger'].map(name => '<marker id="' + name +
       '" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z"/></marker>').join('');
     const svg = '<svg class="links" viewBox="0 0 600 430" preserveAspectRatio="none" aria-hidden="true"><defs>' + markers + '</defs>' + arrows + '</svg>';
-    return {legend, html: '<div class="paper ' + id + '">' + svg + html + label + (id === 'launch' ? '' : values(id, step.state)) + '</div>'};
+    if (local) html += taskPanel(step.state);
+    return {legend, html: '<div class="paper ' + id + (extended ? ' extended-map' : '') + '">' +
+      svg + html + label + (id === 'launch' ? '' : values(id, step.state)) + '</div>'};
   }
 
   function callout(method, x, y, failed) {
@@ -124,7 +213,8 @@ const labDiagram = (() => {
       window: [['窗口令牌', state.token ? '有效' : '无效'], ['窗口状态', state.window], ['首帧', state.screen === 'gallery' ? '已显示' : '未显示']],
       notification: [['通知渠道', 'backup'], ['NMS 记录', state.notifications.length], ['面板通知', Number(state.screen === 'notification')]]
     };
-    return '<div class="values">' + fields[id].map(([label, v]) =>
+    const metrics = fields[id] || state.metrics;
+    return '<div class="values">' + metrics.map(([label, v]) =>
       '<div>' + label + '<strong>' + (v ?? '—') + '</strong></div>').join('') + '</div>';
   }
   return {graph, nodes};

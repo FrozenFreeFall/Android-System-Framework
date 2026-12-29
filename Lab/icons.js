@@ -40,6 +40,8 @@ const labIcon = (() => {
     phone: '<rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18h4"/>'
   };
   shapes.notification = shapes.bell;
+  shapes.back = '<path d="M16 5 8 12l8 7"/>';
+  shapes.rotate = '<path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/><path d="m10 13 3-4 4 3-3 4z"/>';
   shapes.swap = shapes.binder;
   return name => '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24">' + shapes[name] + '</svg>';
 })();

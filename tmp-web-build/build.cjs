@@ -14,7 +14,17 @@ let table=route.match(/<table>[\s\S]+?<\/table>/)[0];
 let stages=[...table.matchAll(/<a href="#(s\d+)">(\d+)　([^<]+)<\/a><\/td>\n<td align="right">(\d+)–(\d+)<\/td>/g)].map(([,id,num,label,min,max])=>({id,num,label,min:+min,max:+max}));
 assert.equal(stages.length,11);
 const videos=loadCatalog(process.cwd());
-const experiments={12:'binder',13:'service',14:'launch',15:'window',29:'notification'};
+const {scenarios}=require('../Lab/catalog.js');
+// 每课第一个实验放在视频按钮旁，其余入口列在标题下方。
+const experiments={
+ 3:['package'],4:['workshop'],5:['stack'],8:['memory'],10:['handler'],
+ 11:['binderPro'],12:['binder','oneway','death'],13:['service','boot'],14:['launch','stack'],
+ 15:['window'],16:['window'],18:['draw'],19:['draw'],20:['input'],21:['gesture','input'],
+ 22:['anr','binderWait'],24:['surface'],25:['draw'],27:['audio'],
+ 29:['notification','pending','systemui'],30:['recents','gesture'],34:['package'],36:['systemui'],
+ 40:['launcher'],41:['launcher'],44:['permission'],45:['permission'],
+ 48:['boot'],49:['launcher'],50:['launcher'],51:['stack','recents']
+};
 const pad=n=>String(n).padStart(2,'0');
 let lessons=Array.from({length:51},(_,i)=>({id:'l'+(i+1),num:pad(i+1),title:source.get('l'+(i+1)).match(/<h3>\d+　(.+?)<\/h3>/)[1]}));
 const caption=opening.match(/<h1>(.+?)<\/h1>/)[1];
@@ -61,13 +71,14 @@ let course=stages.map(({id,num,min,max})=>{
  let lead=source.get(id).replace(/<h2>(\d+)　(.+?)<\/h2>/,'<h2><span class="stage-id">$1</span>　$2</h2>').replace(/<p>(<a href="#l\d+">[^\n]+)<\/p>/,'<p class="local-links">$1</p>');
  const articles=lessons.slice(min-1,max).map(({id:numId,num:n,title},j)=>{
   const body=asLesson(source.get(numId).replace(/<h3>.*?<\/h3>\n/,''));
-  const watch=watchButton(videos[+n-1]), lab=experiments[n];
-  const tools=lab?`<div class="lesson-tools">${watch}<a class="lab-link" href="./Lab/index.html#${lab}" aria-label="进入第 ${n} 课的互动实验">${I('flask')}互动实验</a></div>`:watch;
+  const watch=watchButton(videos[+n-1]), [lab,...related]=experiments[+n]||[];
+  const tools=lab?`<div class="lesson-tools">${watch}<a class="lab-link" href="./Lab/index.html#${lab}" title="${scenarios[lab].title}" aria-label="进入第 ${n} 课的互动实验　${scenarios[lab].title}">${I('flask')}互动实验</a></div>`:watch;
+  const more=related.map(key=>`<a href="./Lab/index.html#${key}">${scenarios[key].title}</a>`).join(' · ');
   const next=+n===51?'review':+n===max?'s'+(+num+1):('l'+(+n+1));
   return `<article class="lesson" id="${numId}">
 <div class="video-slot"></div>
 <div class="lesson-title"><h3><span class="lesson-number">${n}</span>　${title}</h3>${tools}</div>
-${body}
+${more?`<p class="local-links">相关实验　${more}</p>\n`:''}${body}
 <footer class="lesson-foot">
  <button type="button" class="learned" aria-pressed="false">${I('checked')}<span>标记已学</span></button>
  <a class="next" href="#${next}">${next==='review'?'综合面试与自测':('下一课　'+pad(+n+1))}${I('next')}</a>

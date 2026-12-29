@@ -1,8 +1,9 @@
-const { run, scenarios } = require('./engine.js');
+const { run, scenarios } = require('./catalog.js');
 
 function help() {
   const choices = Object.entries(scenarios).map(([id, item]) =>
-    `  ${id.padEnd(14)} ${item.title}　normal（${item.normal}） / ${item.variant}（${item.alternate}）`);
+    `  ${id.padEnd(14)} ${item.title}　normal（${item.normal}）` +
+    (item.variant ? ` / ${item.variant}（${item.alternate}）` : ''));
   return [
     'Android Framework 实验室',
     '用法　node Lab/cli.cjs [场景] [条件] [--json]',

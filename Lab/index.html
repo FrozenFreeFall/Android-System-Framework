@@ -14,17 +14,29 @@
   <link rel="stylesheet" href="lab.css">
   <link rel="stylesheet" href="diagram.css">
   <link rel="stylesheet" href="device.css">
+  <link rel="stylesheet" href="monitor.css">
+  <link rel="stylesheet" href="studio.css">
   <script defer src="engine.js"></script>
+  <script defer src="experiments.js"></script>
+  <script defer src="runtime.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="monitor.js"></script>
+  <script defer src="aosp.js"></script>
   <script defer src="icons.js"></script>
   <script defer src="device.js"></script>
   <script defer src="diagram.js"></script>
+  <script defer src="panels.js"></script>
   <script defer src="lab.js"></script>
 </head>
 <body>
   <header class="mast">
     <div class="wrap">
-      <div class="brand"><img src="android.svg" width="39" height="34" alt="">Android Framework 实验室</div>
-      <nav id="experiments" aria-label="切换实验"></nav>
+      <div class="brand"><button class="square" id="menu" aria-expanded="false" aria-controls="library" aria-label="打开实验目录"><i data-icon="list"></i></button><img src="android.svg" width="39" height="34" alt="">Android Framework 实验室</div>
+      <div class="shortcuts">
+        <a href="#workshop" id="workshop"><i data-icon="phone"></i>自由操作</a>
+        <button id="faults"><i data-icon="cpu"></i>故障注入</button>
+        <button id="native"><i data-icon="service"></i>原生示例</button>
+      </div>
       <div class="tools">
         <a class="text-link" href="../index.html#route" title="Android 系统精读笔记" aria-label="返回精读笔记"><i data-icon="book"></i><span>精读笔记</span></a>
         <span class="separator"></span>
@@ -33,12 +45,20 @@
       </div>
     </div>
   </header>
+  <div id="studio">
+  <div id="scrim" hidden></div>
+  <aside id="library">
+    <header><strong>实验目录</strong><span id="total"></span><button class="square" id="dismiss" aria-label="关闭实验目录"><i data-icon="close"></i></button></header>
+    <label class="filter"><i data-icon="search"></i><input type="search" id="filter" aria-label="搜索实验" placeholder="搜索实验"></label>
+    <nav id="experiments" aria-label="切换实验"></nav>
+  </aside>
   <main class="wrap">
     <noscript>请启用 JavaScript 运行实验，或在仓库根目录执行 node Lab/cli.cjs launch。</noscript>
     <header class="intro">
       <div><h1 id="title"></h1><p id="summary"></p></div>
       <div class="settings">
         <div id="choices" role="group" aria-label="对照条件"></div>
+        <button class="outline" id="compare" aria-pressed="false"><i data-icon="binder"></i><span>并排对照</span></button>
         <button class="outline" id="source"><i data-icon="code"></i>查看源码</button>
       </div>
     </header>
@@ -57,8 +77,24 @@
           <div id="diagram" role="group" aria-label="点击节点查看职责，点击连线跳转到对应步骤"></div>
           <div class="preview">
             <div id="phone"></div>
-            <div class="screen-caption"><span class="light"></span><span id="screen-name"></span></div>
+            <div class="device-keys" aria-label="设备操作">
+              <button data-action="back" aria-label="返回" title="返回"><i data-icon="back"></i></button>
+              <button data-action="home" aria-label="主屏" title="主屏"><i data-icon="home"></i></button>
+              <button data-action="recent" aria-label="最近任务" title="最近任务"><i data-icon="task"></i></button>
+              <button data-action="rotate" aria-label="旋转屏幕" title="旋转屏幕"><i data-icon="rotate"></i></button>
+            </div>
+            <span id="screen-name" class="sr-only"></span>
           </div>
+        </div>
+        <div id="pair" hidden></div>
+        <div id="actions" hidden>
+          <label>启动模式 <select id="launch-mode">
+            <option>standard</option><option>singleTop</option><option>singleTask</option><option>singleInstance</option>
+          </select></label>
+          <button data-action="gallery">相册</button><button data-action="detail">照片详情</button><button data-action="settings">设置</button>
+          <button data-action="notify">发送通知</button><button data-action="shade">下拉面板</button>
+          <button data-action="reclaim">回收后台</button><button data-action="group">整理文件夹</button>
+          <button id="clear-device">清空操作</button>
         </div>
         <div class="controls">
           <button class="primary" id="play" aria-keyshortcuts="Space"></button>
@@ -82,6 +118,13 @@
       </section>
       <aside class="panel" id="path">
         <header class="panel-head"><h2><i data-icon="list"></i>执行步骤</h2><span id="step-total"></span></header>
+        <div id="challenge" hidden>
+          <label>综合实验<select id="challenge-choice" aria-label="选择综合实验">
+            <option>回收后恢复</option><option>从通知打开照片</option><option>实例与任务</option>
+          </select></label>
+          <div id="goals"></div>
+        </div>
+        <div id="diagnosis" hidden></div>
         <ol id="steps"></ol>
         <div id="experiment-tip" hidden></div>
       </aside>
@@ -89,16 +132,25 @@
         <header class="panel-head">
           <div id="inspect-modes" role="group" aria-label="观察方式">
             <button data-inspect="explain" aria-pressed="true"><i data-icon="bulb"></i>步骤解析</button>
+            <button data-inspect="monitor" aria-pressed="false"><i data-icon="cpu"></i>系统监视</button>
             <button data-inspect="state" aria-pressed="false"><i data-icon="braces"></i>状态快照</button>
             <button data-inspect="log" aria-pressed="false"><i data-icon="terminal"></i>运行日志</button>
+            <button data-inspect="adb" aria-pressed="false">ADB 终端</button>
+            <button data-inspect="aosp" aria-pressed="false">AOSP 源码</button>
           </div>
           <span id="elapsed" title="示意时间，非设备实测"></span>
         </header>
         <div id="readout" aria-live="polite" aria-atomic="true"></div>
+        <div id="console" hidden>
+          <div id="presets"></div>
+          <pre id="output" role="log" tabindex="0"></pre>
+          <form id="shell"><label for="command-input">$</label><input id="command-input" autocomplete="off" spellcheck="false" maxlength="256" placeholder="输入 adb 命令或 help"><button>执行</button><button type="button" id="clear-output">清屏</button></form>
+        </div>
       </section>
     </div>
     <footer><span>Android Framework 教学模拟 · 耗时与进程号均为示例</span><a id="lesson" class="text-link"></a></footer>
   </main>
+  </div>
   <dialog id="info" aria-labelledby="info-title">
     <header class="panel-head"><h2 id="info-title"></h2><button class="square close" aria-label="关闭"><i data-icon="close"></i></button></header>
     <div class="info-body"></div>
