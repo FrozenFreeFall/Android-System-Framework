@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Android Framework 实验室</title>
+  <link rel="icon" href="android.svg">
+  <script>
+    try {
+      if (localStorage.getItem('android-guide.mode') === 'dark') document.documentElement.dataset.mode = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="diagram.css">
+  <link rel="stylesheet" href="device.css">
+  <script defer src="engine.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="device.js"></script>
+  <script defer src="diagram.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <div class="brand"><img src="android.svg" width="39" height="34" alt="">Android Framework 实验室</div>
+      <nav id="experiments" aria-label="切换实验"></nav>
+      <div class="tools">
+        <a class="text-link" href="../index.html#route" title="Android 系统精读笔记" aria-label="返回精读笔记"><i data-icon="book"></i><span>精读笔记</span></a>
+        <span class="separator"></span>
+        <button type="button" class="square" id="help" title="使用指南与快捷键" aria-label="使用指南与快捷键"><i data-icon="help"></i></button>
+        <button type="button" class="square" id="mode" title="切换深浅模式" aria-label="切换深浅模式"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>请启用 JavaScript 运行实验，或在仓库根目录执行 node Lab/cli.cjs launch。</noscript>
+    <header class="intro">
+      <div><h1 id="title"></h1><p id="summary"></p></div>
+      <div class="settings">
+        <div id="choices" role="group" aria-label="对照条件"></div>
+        <button class="outline" id="source"><i data-icon="code"></i>查看源码</button>
+      </div>
+    </header>
+    <div class="workspace">
+      <section id="simulation" class="panel">
+        <header class="panel-head">
+          <h2><i data-icon="workflow"></i>进程交互图</h2>
+          <div class="mobile-views" role="group" aria-label="演示视图">
+            <button aria-pressed="true" data-view="diagram"><i data-icon="workflow"></i>进程交互图</button>
+            <button aria-pressed="false" data-view="phone"><i data-icon="phone"></i>模拟设备</button>
+          </div>
+          <div id="legend"></div>
+          <button class="square" id="expand" aria-label="放大演示" title="放大演示"><i data-icon="expand"></i></button>
+        </header>
+        <div class="stage">
+          <div id="diagram" role="group" aria-label="点击节点查看职责，点击连线跳转到对应步骤"></div>
+          <div class="preview">
+            <div id="phone"></div>
+            <div class="screen-caption"><span class="light"></span><span id="screen-name"></span></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="primary" id="play" aria-keyshortcuts="Space"></button>
+          <div class="transport">
+            <button class="square" id="previous" title="上一步 (←)" aria-label="上一步" aria-keyshortcuts="ArrowLeft"><i data-icon="previous"></i></button>
+            <button class="square" id="next" title="下一步 (→)" aria-label="下一步" aria-keyshortcuts="ArrowRight"><i data-icon="next"></i></button>
+            <button class="square" id="reset" title="重置 (R)" aria-label="重置" aria-keyshortcuts="R"><i data-icon="reset"></i></button>
+          </div>
+          <input type="range" min="1" value="1" id="seek" aria-label="定位步骤">
+          <span class="counter" id="counter"></span>
+          <label class="speed">
+            <select id="speed" aria-label="播放速度" title="播放速度">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1.0×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2.0×</option>
+            </select><i data-icon="down"></i>
+          </label>
+        </div>
+        <div id="expanded-detail"></div>
+      </section>
+      <aside class="panel" id="path">
+        <header class="panel-head"><h2><i data-icon="list"></i>执行步骤</h2><span id="step-total"></span></header>
+        <ol id="steps"></ol>
+        <div id="experiment-tip" hidden></div>
+      </aside>
+      <section class="panel" id="inspector">
+        <header class="panel-head">
+          <div id="inspect-modes" role="group" aria-label="观察方式">
+            <button data-inspect="explain" aria-pressed="true"><i data-icon="bulb"></i>步骤解析</button>
+            <button data-inspect="state" aria-pressed="false"><i data-icon="braces"></i>状态快照</button>
+            <button data-inspect="log" aria-pressed="false"><i data-icon="terminal"></i>运行日志</button>
+          </div>
+          <span id="elapsed" title="示意时间，非设备实测"></span>
+        </header>
+        <div id="readout" aria-live="polite" aria-atomic="true"></div>
+      </section>
+    </div>
+    <footer><span>Android Framework 教学模拟 · 耗时与进程号均为示例</span><a id="lesson" class="text-link"></a></footer>
+  </main>
+  <dialog id="info" aria-labelledby="info-title">
+    <header class="panel-head"><h2 id="info-title"></h2><button class="square close" aria-label="关闭"><i data-icon="close"></i></button></header>
+    <div class="info-body"></div>
+  </dialog>
+  <dialog id="code-view" aria-labelledby="code-title">
+    <header class="panel-head">
+      <h2 id="code-title"><i data-icon="code"></i>模拟源码</h2>
+      <button class="text-link" id="copy"><i data-icon="copy"></i><span>复制</span></button>
+      <button class="square close" aria-label="关闭"><i data-icon="close"></i></button>
+    </header>
+    <div class="filebar">
+      <button data-code="current" aria-pressed="true"></button>
+      <button data-code="full" aria-pressed="false">完整示例</button>
+      <span>engine.js</span>
+    </div>
+    <pre id="listing" tabindex="0"><code></code></pre>
+    <div class="command"><i data-icon="terminal"></i><code id="command"></code></div>
+  </dialog>
+</body>
+</html>

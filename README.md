@@ -2,6 +2,10 @@
 
 **11 个阶段 · 51 课 · 70 张图解**
 
+**[Android Framework 实验室](./Lab/index.html)**　双击 `Lab/index.html`，从点击相册图标开始，逐步观察 Binder 通信、进程创建和窗口显示。还可以模拟系统服务注册和 SystemUI 通知。
+
+在仓库根目录用 `node Lab/cli.cjs launch` 运行启动实验，用 `node --test Lab/engine.test.cjs` 运行测试。[查看实验说明与源码](./Lab/README.md)
+
 **源码专题直达**　[状态栏](#ui-status) · [QS 面板](#ui-qs) · [最近任务](#ui-recents) · [全局手势](#ui-gestures) · [Launcher3 桌面](#s11)
 
 从桌面点开音乐播放器，先看见页面，再按下播放，耳机里才有声音。这个过程里，谁创建进程，谁接收触摸，谁把画面送上屏幕，谁决定声音从哪里出来？下面沿这些问题读 Android 系统。

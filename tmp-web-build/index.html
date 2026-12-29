@@ -130,6 +130,11 @@ h1{font-family:Arial,"PingFang SC","Microsoft YaHei UI",sans-serif;letter-spacin
 [data-mode=dark] :is(h1,.facts,#show-guide,.facts .ico){color:#e2f9f2}
 [data-mode=dark] .facts span+span:before{background:#46776c}
 .subhead{font-size:22px;margin:31px 0 16px;font-weight:700;line-height:1.45;letter-spacing:.1px}
+.lab-link,.lesson-tools{display:flex;align-items:center;gap:8px;flex:none}
+.lab-link{font-size:14px;line-height:1.7;font-weight:600;color:var(--accent);background:var(--active);border-radius:9px;padding:6px 12px;white-space:nowrap}
+.lab-link:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.lab-link .ico{width:17px;height:17px}
+.lesson-tools .lab-link{font-size:13px;text-decoration:none;gap:5px;background:var(--soft);padding-inline:10px}
 .subjects{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .subject{--hue:#069a70;--tint:#dff8ee;gap:11px;padding:17px 13px 17px 17px;border:1px solid var(--line);box-shadow:0 2px 4px #112c3910;border-radius:13px;font-size:15px;font-weight:600;white-space:nowrap;transition:border-color .16s,transform .16s}
 .subject:nth-child(2){--hue:#387deb;--tint:#e7f1ff}
@@ -357,6 +362,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
  .tile{width:32px;height:32px;border-radius:9px}
  .tile .ico{width:19px;height:19px}
  .subhead{font-size:19px;margin:22px 0 12px}
+ .subject-heading .lab-link{font-size:13px;gap:5px;padding-inline:9px}
  .road{border-radius:12px}
  .route-table,.route-table tbody{display:block}
  .route-table thead{display:none}
@@ -398,6 +404,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
  .subject{font-size:11.5px}
 }
 @media(max-width:370px){
+ .lab-link .ico-next{display:none}
  .brand svg{display:none}
  .hero .cover{width:49%;right:-7%;top:59%}
  .hero-text{padding-left:12px}
@@ -412,7 +419,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 }
 @media print{
  :root{color-scheme:light!important;--paper:white!important;--body:#111!important;--ink:#111!important;--line:#ccc!important;--side:white!important;--panel:#f2f3f4!important;--mute:#444!important;--accent:#064a35!important;--size:10pt!important}
- .bar,#sidebar,#drawer,#back-top,#unfold,.copy,.lesson-foot,.actions,.enlarge,.subjects,.start>.subhead:first-of-type,.cover,#finder,#viewer,.close,.shade{display:none!important}
+ .bar,#sidebar,#drawer,#back-top,#unfold,.copy,.lesson-foot,.actions,.enlarge,.subjects,.subject-heading,.lesson-tools,.cover,#finder,#viewer,.close,.shade{display:none!important}
  body{overflow:visible!important}
  main{margin:0;padding:0}
  dialog#guide{display:block;position:static;max-height:none;box-shadow:none;border:0;margin:0;width:100%;max-width:none}
@@ -574,6 +581,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6l-6.6 9.5A1.6 1.6 0 0 0 4.7 21h14.6a1.6 1.6 0 0 0 1.3-2.5L14 9V3M7 14h10"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.8c0-1 1-1.5 1.8-1l12 7.2a1.2 1.2 0 0 1 0 2l-12 7.2c-.8.5-1.8 0-1.8-1Z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.25" y="4" width="19.5" height="16" rx="3.5"/><path d="m10 8.4 5.5 3.6-5.5 3.6Z" fill="currentColor" stroke-width="1"/></symbol>
 <symbol id="i-step" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10.5 7L5 19Z" /></symbol>
@@ -999,7 +1007,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 <p><strong>怎样读源码。</strong> 先复述屏幕上发生了什么，再找发起者、保存状态的地方和真正更新界面的代码。看到两者不一致，就沿这条路径找第一次偏离预期的位置。</p>
 <p><strong>版本范围。</strong> <a href="#l29">SystemUI</a>、<a href="#ui-recents">最近任务与手势</a>、<a href="#s11">Launcher3</a> 以 AOSP Android 14.0.0_r1 的手机实现为例。涉及 Android 4.x、CyanogenMod（CM）和传统分区时会标明适用场景。示意图中的编号、时间和尺寸只用于推演。</p></div>
  </dialog>
- <h2 class="subhead">源码专题直达</h2>
+ <div class="road-title subject-heading"><h2 class="subhead">源码专题直达</h2><a class="lab-link" href="../Lab/index.html"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>Framework 实验室<svg class="ico ico-next" aria-hidden="true"><use href="#i-next"/></svg></a></div>
  <div class="subjects"><a class="subject" href="#ui-status"><span class="tile"><svg class="ico ico-status" aria-hidden="true"><use href="#i-status"/></svg></span><span>状态栏</span><svg class="ico ico-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
 <a class="subject" href="#ui-qs"><span class="tile"><svg class="ico ico-qs" aria-hidden="true"><use href="#i-qs"/></svg></span><span>QS 面板</span><svg class="ico ico-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
 <a class="subject" href="#ui-recents"><span class="tile"><svg class="ico ico-recent" aria-hidden="true"><use href="#i-recent"/></svg></span><span>最近任务</span><svg class="ico ico-ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
@@ -1522,7 +1530,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l12">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">12</span>　一次 AIDL 调用到底经过谁</h3><button class="watch-lesson" type="button" aria-label="观看第 12 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">12</span>　一次 AIDL 调用到底经过谁</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 12 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:02</time></button><a class="lab-link" href="../Lab/index.html#binder" aria-label="进入第 12 课的互动实验"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p><strong>先找到服务，再调用服务。</strong> 系统服务通过 <code>addService</code> 发布名称和 Binder 引用。客户端可通过约定的句柄 0 找到该 Binder 域的 ServiceManager，再按名称查询。驱动维护服务对象对应的节点及各进程对它的引用。句柄只在持有它的进程中有意义，拿到引用后，后续业务调用通常直接经驱动到服务端。</p>
 <p>另有两种常见入口。应用调用 <code>bindService</code>，经 ContextImpl 和活动管理服务（AMS）协调，在连接成功时从 <code>onServiceConnected</code> 收到服务提供的 Binder。又如 WMS 的 <code>openSession</code> 返回专用的 <code>IWindowSession</code>，这类匿名对象无需在 ServiceManager 中另起名字。客户端还可把自己的 Binder 当参数传给服务端，供反向回调。</p>
 <p><strong>看懂源码里的两组名字。</strong> Native 层的 Bp 表示代理侧，Bn 表示接收事务的一侧。Java 的 AIDL 会为具体业务生成 Proxy 与 Stub，底下还有通用的 BinderProxy 和 Binder。业务层负责参数约定，通用层负责传事务。接口标识能检查双方是否按同一协议通信，敏感操作还要在服务端检查调用身份与权限。</p>
@@ -1580,7 +1588,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l13">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">13</span>　从按下电源键到桌面就绪</h3><button class="watch-lesson" type="button" aria-label="观看第 13 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:09</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">13</span>　从按下电源键到桌面就绪</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 13 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:09</time></button><a class="lab-link" href="../Lab/index.html#service" aria-label="进入第 13 课的互动实验"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>按下电源键，Bootloader 加载 Linux 内核。内核完成基础初始化后进入用户空间。理解后面的过程要区分两件事，哪个进程决定启动桌面，哪个进程真正创建它。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　init 启动服务、Zygote 派生 system_server 和桌面进程的关系">
@@ -1602,7 +1610,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 
 <article class="lesson" id="l14">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">14</span>　点图标后，谁创建 Activity，谁决定返回到哪</h3><button class="watch-lesson" type="button" aria-label="观看第 14 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:01</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">14</span>　点图标后，谁创建 Activity，谁决定返回到哪</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 14 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:01</time></button><a class="lab-link" href="../Lab/index.html#launch" aria-label="进入第 14 课的互动实验"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p><strong>先分清记录和实例。</strong> 系统侧 <code>ActivityRecord</code> 保存调度信息，应用侧 <code>Activity</code> 实例执行生命周期。Android 4.x 中，AMS（ActivityManagerService）负责进程、组件状态与任务调度，ActivityStack 管理页面记录的顺序与状态。在 Android 14 中，活动与任务调度已拆分，可从 <a href="https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/wm/ActivityTaskManagerService.java" target="_blank" rel="noopener noreferrer">ActivityTaskManagerService</a> 跟进 Activity 与任务调度，进程管理继续看 AMS。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　桌面、系统服务、Zygote 和新应用进程协作完成冷启动">
@@ -1675,7 +1683,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 <p>先跟着播放器窗口从创建走到首帧，再沿一次触摸从屏幕回到播放按钮。这两条路径在应用里的 <code>ViewRootImpl</code> 交汇。下面用 Android 4.2–4.3 解释经典实现，源码链接统一定位到 Android 14（<code>android-14.0.0_r1</code>），便于对比版本间的实现差异。</p></header>
 <article class="lesson" id="l15">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">15</span>　一个窗口如何容纳整棵 View 树</h3><button class="watch-lesson" type="button" aria-label="观看第 15 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:04</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">15</span>　一个窗口如何容纳整棵 View 树</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 15 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:04</time></button><a class="lab-link" href="../Lab/index.html#window" aria-label="进入第 15 课的互动实验"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <p>播放器里，换歌名只需更新控件，弹出普通 <code>Dialog</code> 却多了一个窗口。怎样判断操作落在哪一层？先看最小的 <code>SampleWindow</code> 示例。具备相应权限和有效令牌时，可以直接申请窗口、取画布、画移动方块，无须创建 Activity。也可以把一个 <code>Button</code> 作为根控件交给 <code>WindowManager.addView</code>，点击后移除。普通 Activity 则通过 <code>PhoneWindow</code> 把标题、内容等组装成一棵树。</p>
 <figure>
  <button type="button" class="diagram" aria-label="放大查看图解　播放器窗口的控件树、WMS 窗口记录和 SurfaceFlinger 图层如何协作">
@@ -2167,7 +2175,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 <p class="local-links"><a href="#l29">29 状态栏与通知</a> · <a href="#l30">30 导航与最近任务</a> · <a href="#l31">31 壁纸</a> · <a href="#l32">32 桌面小部件</a></p></header>
 <article class="lesson" id="l29">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">29</span>　SystemUI 源码图解｜状态栏、通知和快捷设置</h3><button class="watch-lesson" type="button" aria-label="观看第 29 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:53</time></button></div>
+<div class="lesson-title"><h3><span class="lesson-number">29</span>　SystemUI 源码图解｜状态栏、通知和快捷设置</h3><div class="lesson-tools"><button class="watch-lesson" type="button" aria-label="观看第 29 集视频"><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg><span>观看视频</span><time>5:53</time></button><a class="lab-link" href="../Lab/index.html#notification" aria-label="进入第 29 课的互动实验"><svg class="ico ico-flask" aria-hidden="true"><use href="#i-flask"/></svg>互动实验</a></div></div>
 <blockquote>
 <p><strong>源码导读</strong>　<a href="#ui-map">屏幕分区</a> → <a href="#ui-start">启动与恢复</a> → <a href="#ui-status">状态栏</a> → <a href="#ui-notif">通知更新</a> → <a href="#ui-click">点击目标</a> → <a href="#ui-qs">下拉 QS</a> → <a href="#ui-tiles">磁贴排序与刷新</a> → <a href="#ui-lock">锁屏</a> → <a href="#l30">导航与遮挡</a> → <a href="#ui-debug">故障排查</a> → <a href="#ui-recents">最近任务</a> → <a href="#ui-gestures">全局手势</a> → <a href="#s11">Launcher3</a></p>
 </blockquote>

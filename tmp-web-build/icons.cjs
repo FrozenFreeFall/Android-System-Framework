@@ -1,4 +1,5 @@
 const symbols={
+ flask:'<path d="M8 3h8m-6 0v6l-6.6 9.5A1.6 1.6 0 0 0 4.7 21h14.6a1.6 1.6 0 0 0 1.3-2.5L14 9V3M7 14h10"/>',
  play:'<path d="M6 4.8c0-1 1-1.5 1.8-1l12 7.2a1.2 1.2 0 0 1 0 2l-12 7.2c-.8.5-1.8 0-1.8-1Z" fill="currentColor" stroke="none"/>',
  video:'<rect x="2.25" y="4" width="19.5" height="16" rx="3.5"/><path d="m10 8.4 5.5 3.6-5.5 3.6Z" fill="currentColor" stroke-width="1"/>',
  step:'<path d="M19 5v14M5 5l10.5 7L5 19Z" />',

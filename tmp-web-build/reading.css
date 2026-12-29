@@ -195,6 +195,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
  .tile{width:32px;height:32px;border-radius:9px}
  .tile .ico{width:19px;height:19px}
  .subhead{font-size:19px;margin:22px 0 12px}
+ .subject-heading .lab-link{font-size:13px;gap:5px;padding-inline:9px}
  .road{border-radius:12px}
  .route-table,.route-table tbody{display:block}
  .route-table thead{display:none}
@@ -236,6 +237,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
  .subject{font-size:11.5px}
 }
 @media(max-width:370px){
+ .lab-link .ico-next{display:none}
  .brand svg{display:none}
  .hero .cover{width:49%;right:-7%;top:59%}
  .hero-text{padding-left:12px}
@@ -250,7 +252,7 @@ mark{background:#ffe896;color:#344024;border-radius:3px}
 }
 @media print{
  :root{color-scheme:light!important;--paper:white!important;--body:#111!important;--ink:#111!important;--line:#ccc!important;--side:white!important;--panel:#f2f3f4!important;--mute:#444!important;--accent:#064a35!important;--size:10pt!important}
- .bar,#sidebar,#drawer,#back-top,#unfold,.copy,.lesson-foot,.actions,.enlarge,.subjects,.start>.subhead:first-of-type,.cover,#finder,#viewer,.close,.shade{display:none!important}
+ .bar,#sidebar,#drawer,#back-top,#unfold,.copy,.lesson-foot,.actions,.enlarge,.subjects,.subject-heading,.lesson-tools,.cover,#finder,#viewer,.close,.shade{display:none!important}
  body{overflow:visible!important}
  main{margin:0;padding:0}
  dialog#guide{display:block;position:static;max-height:none;box-shadow:none;border:0;margin:0;width:100%;max-width:none}

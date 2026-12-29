@@ -14,6 +14,7 @@ let table=route.match(/<table>[\s\S]+?<\/table>/)[0];
 let stages=[...table.matchAll(/<a href="#(s\d+)">(\d+)　([^<]+)<\/a><\/td>\n<td align="right">(\d+)–(\d+)<\/td>/g)].map(([,id,num,label,min,max])=>({id,num,label,min:+min,max:+max}));
 assert.equal(stages.length,11);
 const videos=loadCatalog(process.cwd());
+const experiments={12:'binder',13:'service',14:'launch',15:'window',29:'notification'};
 const pad=n=>String(n).padStart(2,'0');
 let lessons=Array.from({length:51},(_,i)=>({id:'l'+(i+1),num:pad(i+1),title:source.get('l'+(i+1)).match(/<h3>\d+　(.+?)<\/h3>/)[1]}));
 const caption=opening.match(/<h1>(.+?)<\/h1>/)[1];
@@ -60,10 +61,12 @@ let course=stages.map(({id,num,min,max})=>{
  let lead=source.get(id).replace(/<h2>(\d+)　(.+?)<\/h2>/,'<h2><span class="stage-id">$1</span>　$2</h2>').replace(/<p>(<a href="#l\d+">[^\n]+)<\/p>/,'<p class="local-links">$1</p>');
  const articles=lessons.slice(min-1,max).map(({id:numId,num:n,title},j)=>{
   const body=asLesson(source.get(numId).replace(/<h3>.*?<\/h3>\n/,''));
+  const watch=watchButton(videos[+n-1]), lab=experiments[n];
+  const tools=lab?`<div class="lesson-tools">${watch}<a class="lab-link" href="./Lab/index.html#${lab}" aria-label="进入第 ${n} 课的互动实验">${I('flask')}互动实验</a></div>`:watch;
   const next=+n===51?'review':+n===max?'s'+(+num+1):('l'+(+n+1));
   return `<article class="lesson" id="${numId}">
 <div class="video-slot"></div>
-<div class="lesson-title"><h3><span class="lesson-number">${n}</span>　${title}</h3>${watchButton(videos[+n-1])}</div>
+<div class="lesson-title"><h3><span class="lesson-number">${n}</span>　${title}</h3>${tools}</div>
 ${body}
 <footer class="lesson-foot">
  <button type="button" class="learned" aria-pressed="false">${I('checked')}<span>标记已学</span></button>
@@ -148,7 +151,7 @@ ${btn('unfold','sidebar','展开侧栏')}
   <div class="prose">${intro}
   ${guide}</div>
  </dialog>
- <h2 class="subhead">源码专题直达</h2>
+ <div class="road-title subject-heading"><h2 class="subhead">源码专题直达</h2><a class="lab-link" href="./Lab/index.html">${I('flask')}Framework 实验室${I('next')}</a></div>
  <div class="subjects">${subjects}</div>
  <div class="road-title"><h2 class="subhead" id="roadmap">学习路线</h2><button type="button" id="show-guide">${I('book')}阅读指南</button></div>
  <div class="road">${courseTable}</div>
@@ -185,7 +188,7 @@ ${part('reader.js')}
 </body>
 </html>
 `;
-fs.writeFileSync(__dirname+'/index.html',output.replace('data-directory="./Video/"','data-directory="../Video/"').replaceAll('<img src="./','<img src="../'));
+fs.writeFileSync(__dirname+'/index.html',output.replace('data-directory="./Video/"','data-directory="../Video/"').replaceAll('<img src="./','<img src="../').replaceAll('href="./Lab/', 'href="../Lab/'));
 const embedded=output.replace(/<img src="(\.\/[^"]+\.png)"/g,(_,p)=>`<img data-file="${p}" src="data:image/png;base64,${fs.readFileSync(p).toString('base64')}"`)
 fs.writeFileSync('index.html',embedded);
 console.log('HTML:',Buffer.byteLength(output),'embedded:',Buffer.byteLength(embedded),'diagrams:',images)

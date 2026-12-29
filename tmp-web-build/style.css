@@ -112,6 +112,11 @@ h1{font-family:Arial,"PingFang SC","Microsoft YaHei UI",sans-serif;letter-spacin
 [data-mode=dark] :is(h1,.facts,#show-guide,.facts .ico){color:#e2f9f2}
 [data-mode=dark] .facts span+span:before{background:#46776c}
 .subhead{font-size:22px;margin:31px 0 16px;font-weight:700;line-height:1.45;letter-spacing:.1px}
+.lab-link,.lesson-tools{display:flex;align-items:center;gap:8px;flex:none}
+.lab-link{font-size:14px;line-height:1.7;font-weight:600;color:var(--accent);background:var(--active);border-radius:9px;padding:6px 12px;white-space:nowrap}
+.lab-link:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.lab-link .ico{width:17px;height:17px}
+.lesson-tools .lab-link{font-size:13px;text-decoration:none;gap:5px;background:var(--soft);padding-inline:10px}
 .subjects{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .subject{--hue:#069a70;--tint:#dff8ee;gap:11px;padding:17px 13px 17px 17px;border:1px solid var(--line);box-shadow:0 2px 4px #112c3910;border-radius:13px;font-size:15px;font-weight:600;white-space:nowrap;transition:border-color .16s,transform .16s}
 .subject:nth-child(2){--hue:#387deb;--tint:#e7f1ff}
